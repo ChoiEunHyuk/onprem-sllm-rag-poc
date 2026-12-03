@@ -1,0 +1,10 @@
+[browser]
+# Streamlit 사용 통계를 외부로 보내지 않음 (보안·망분리 환경 기본 설정)
+gatherUsageStats = false
+
+[server]
+# 내 PC에서만 접속 가능 (같은 네트워크의 다른 PC에서 접속 차단)
+address = "localhost"
+port = 8501
+# 첫 실행 때 터미널에서 이메일을 묻는 화면 건너뛰기
+headless = true
