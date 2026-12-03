@@ -5,6 +5,7 @@
   시스템 프롬프트: .venv/Scripts/python.exe step3_eval.py --exp sysprompt --sys
   RAG            : .venv/Scripts/python.exe step3_eval.py --exp rag --rag
   RAG + 질문 분해: .venv/Scripts/python.exe step3_eval.py --exp rag_decomp --rag --decomp
+  시험용 질문    : .venv/Scripts/python.exe step3_eval.py --exp test_rag --rag --questions test_questions.json
 """
 import argparse                 # 명령어 뒤에 붙이는 옵션(--exp, --sys, --rag)을 읽기 위한 라이브러리
 import csv                      # CSV(엑셀로 열 수 있는 표 파일) 저장용
@@ -115,6 +116,8 @@ def main():
     parser.add_argument("--rag", action="store_true", help="RAG 사용 (검색 + 문서 붙이기)")
     parser.add_argument("--k", type=int, default=5, help="RAG에서 붙일 조각 수")
     parser.add_argument("--decomp", action="store_true", help="질문을 주제별 검색어로 나눠 검색 (--rag와 함께)")
+    # 6단계(12/3): 개발용 28문항(questions.json)과 별도로, 결과를 보고 고치지 않는 시험용 질문 파일을 지정
+    parser.add_argument("--questions", default=QUESTIONS_FILE, help="질문 파일 (기본 questions.json, 시험용 test_questions.json)")
     args = parser.parse_args()
 
     if args.rag:
@@ -129,8 +132,8 @@ def main():
         mode = "시스템 프롬프트" if args.sys else "없음"
 
     # 1) 질문 파일 읽기 (utf-8: 한글이 깨지지 않게)
-    questions = json.loads(Path(QUESTIONS_FILE).read_text(encoding="utf-8"))
-    print(f"모델: {MODEL} / 질문 {len(questions)}개 / 실험: {args.exp} / 모드: {mode}\n")
+    questions = json.loads(Path(args.questions).read_text(encoding="utf-8"))
+    print(f"모델: {MODEL} / 질문 {len(questions)}개 ({args.questions}) / 실험: {args.exp} / 모드: {mode}\n")
 
     # 2) 결과 파일 경로 정하기. 예: results/rag_20261202_1700.csv
     RESULT_DIR.mkdir(exist_ok=True)   # results 폴더가 없으면 만든다
