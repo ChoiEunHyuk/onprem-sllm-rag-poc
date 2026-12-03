@@ -18,7 +18,7 @@ from pathlib import Path        # 파일·폴더 경로를 다루는 도구
 import requests                 # Ollama API에 HTTP 요청을 보내는 라이브러리
 
 # ===== 설정 (실험 조건을 바꿀 때는 여기만 수정) =====
-OLLAMA_URL = "http://localhost:11434/api/chat"
+OLLAMA_URL = "http://127.0.0.1:11434/api/chat"  # localhost 대신 127.0.0.1: Windows에서 localhost는 IPv6(::1)부터 시도해 호출마다 약 2초 손실 (12/3 step6_speed_check.py 측정)
 MODEL = "qwen3:8b"
 QUESTIONS_FILE = "questions.json"   # 평가 질문 28개가 들어 있는 파일
 RESULT_DIR = Path("results")        # 결과 CSV를 저장할 폴더

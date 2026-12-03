@@ -1,7 +1,7 @@
 import time       # 응답시간을 재기 위한 시계 기능
 import requests   # HTTP 요청을 보내는 라이브러리 (Java의 RestTemplate, curl과 같은 역할)
 
-OLLAMA_URL = "http://localhost:11434/api/chat"  # Ollama가 내 PC에 띄워 둔 API 주소
+OLLAMA_URL = "http://127.0.0.1:11434/api/chat"  # localhost 대신 127.0.0.1: Windows에서 localhost는 IPv6(::1)부터 시도해 호출마다 약 2초 손실 (12/3 step6_speed_check.py 측정)
 MODEL = "qwen3:8b"                               # 사용할 모델 이름 (ollama list에 나오는 이름)
 
 

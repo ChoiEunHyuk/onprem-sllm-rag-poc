@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np      # 숫자 배열(행렬) 계산 라이브러리. 벡터 저장과 유사도 계산에 사용
 import requests
 
-OLLAMA_EMBED_URL = "http://localhost:11434/api/embed"
+OLLAMA_EMBED_URL = "http://127.0.0.1:11434/api/embed"  # localhost 대신 127.0.0.1: Windows에서 localhost는 IPv6(::1)부터 시도해 호출마다 약 2초 손실 (12/3 step6_speed_check.py 측정)
 EMBED_MODEL = "bge-m3"
 CHUNKS_FILE = Path("chunks.jsonl")
 INDEX_DIR = Path("index")

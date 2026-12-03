@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 import requests
 
-OLLAMA_EMBED_URL = "http://localhost:11434/api/embed"
+OLLAMA_EMBED_URL = "http://127.0.0.1:11434/api/embed"  # localhost 대신 127.0.0.1: Windows에서 localhost는 IPv6(::1)부터 시도해 호출마다 약 2초 손실 (12/3 step6_speed_check.py 측정)
 INDEX_DIR = Path("index")
 QUESTIONS_FILE = "questions.json"
 RESULT_DIR = Path("results")

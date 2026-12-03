@@ -12,7 +12,7 @@ import streamlit as st      # 파이썬 코드만으로 웹 화면을 만드는 
 import rag                  # 5단계: 검색(R) + 프롬프트 조립(A) 공통 모듈 (평가 스크립트와 같은 코드)
 
 # ===== 설정 =====
-OLLAMA_URL = "http://localhost:11434/api/chat"
+OLLAMA_URL = "http://127.0.0.1:11434/api/chat"  # localhost 대신 127.0.0.1: Windows에서 localhost는 IPv6(::1)부터 시도해 호출마다 약 2초 손실 (12/3 step6_speed_check.py 측정)
 TIMEOUT_SEC = 120
 
 # 생성 옵션: 3단계 평가와 같은 값 (Qwen3 권장값 + 출력 상한)

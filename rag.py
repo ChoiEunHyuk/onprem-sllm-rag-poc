@@ -8,8 +8,8 @@ from pathlib import Path
 import numpy as np
 import requests
 
-OLLAMA_EMBED_URL = "http://localhost:11434/api/embed"
-OLLAMA_CHAT_URL = "http://localhost:11434/api/chat"
+OLLAMA_EMBED_URL = "http://127.0.0.1:11434/api/embed"  # localhost 대신 127.0.0.1: Windows에서 localhost는 IPv6(::1)부터 시도해 호출마다 약 2초 손실 (12/3 step6_speed_check.py 측정)
+OLLAMA_CHAT_URL = "http://127.0.0.1:11434/api/chat"  # localhost 대신 127.0.0.1: Windows에서 localhost는 IPv6(::1)부터 시도해 호출마다 약 2초 손실 (12/3 step6_speed_check.py 측정)
 GEN_MODEL = "qwen3:8b"     # 질문 나누기에 쓰는 모델 (답변 모델과 같은 것 → 추가 VRAM 없음)
 INDEX_DIR = Path("index")
 TOP_K = 5   # 모델에게 넘길 조각 수 (검색 측정 EXP-09: Hit@5 89%)
